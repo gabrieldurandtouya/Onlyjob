@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Login to OnlyJobs">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/theme-switch.css">
+    <link rel="stylesheet" href="/css/login.css">
+    <title>OnlyJobs - Log In</title>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <a href="/" class="logo-title" aria-label="OnlyJobs Home">
+                        <div class="logo-box" style="background-image: url('/J.png');" aria-hidden="true"></div>
+                        <h1 class="logo-text">
+                            <span class="only-text">Only</span><span class="jobs-text">Jobs</span>
+                        </h1>
+                    </a>
+                </div>
+                <nav class="nav" id="nav" aria-label="Main navigation">
+                    <div class="nav-links" role="menubar">
+                        <a href="/" class="nav-link" role="menuitem">Jobs</a>
+                        <a href="/dashboard.html" class="nav-link" role="menuitem">Dashboard</a>
+                    </div>
+                </nav>
+                <div class="auth">
+                    <div class="theme-switch-wrapper">
+                        <label class="switch">
+                            <input type="checkbox" id="theme-switch">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="login-container">
+                <div class="login-header">
+                    <h2 class="login-title">Welcome Back</h2>
+                    <p class="login-subtitle">Sign in to access your account</p>
+                </div>
+                
+                <form class="login-form" id="login-form">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    </div>
+                    
+                    <button type="submit" class="login-button">
+                        Sign In
+                    </button>
+                    
+                    <div class="login-footer">
+                        <p>Don't have an account?</p>
+                        <a href="/register">Create an account</a>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+    <script src="/js/script.js"></script>
+    <script src="/js/regex.js"></script>
+</body>
+</html>

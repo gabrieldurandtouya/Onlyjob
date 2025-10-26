@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sign up for OnlyJobs">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/theme-switch.css">
+    <link rel="stylesheet" href="/css/register.css">
+    <title>OnlyJobs - Sign Up</title>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <a href="/" class="logo-title" aria-label="OnlyJobs Home">
+                        <div class="logo-box" style="background-image: url('/J.png');" aria-hidden="true"></div>
+                        <h1 class="logo-text">
+                            <span class="only-text">Only</span><span class="jobs-text">Jobs</span>
+                        </h1>
+                    </a>
+                </div>
+                <nav class="nav" id="nav" aria-label="Main navigation">
+                    <div class="nav-links" role="menubar">
+                        <a href="/" class="nav-link" role="menuitem">Jobs</a>
+                        <a href="/dashboard.html" class="nav-link" role="menuitem">Dashboard</a>
+                    </div>
+                </nav>
+                <div class="auth">
+                    <div class="theme-switch-wrapper">
+                        <label class="switch">
+                            <input type="checkbox" id="theme-switch">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="signup-container">
+                <div class="signup-header">
+                    <h2 class="signup-title">Create an Account</h2>
+                    <p class="signup-subtitle">Choose your account type to get started</p>
+                </div>
+                
+                <div class="form-type-selector">
+                    <a href="#" class="form-toggle active" data-form="individual">Individual</a>
+                    <span class="separator">|</span>
+                    <a href="#" class="form-toggle" data-form="company">Company</a>
+                </div>
+
+                <form id="individual-form" class="signup-form" aria-label="Individual registration form">
+                    <input type="hidden" name="type" value="individual">
+                    <input type="hidden" name="role" value="candidate">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="individual-firstname">First Name</label>
+                            <input type="text" id="individual-firstname" name="first_name" placeholder="Enter your first name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="individual-lastname">Last Name</label>
+                            <input type="text" id="individual-lastname" name="last_name" placeholder="Enter your last name" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="individual-email">Email</label>
+                            <input type="email" id="individual-email" name="email" placeholder="Enter your email address" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="individual-phone">Phone Number</label>
+                            <input type="tel" id="individual-phone" name="mobile" placeholder="Enter your phone number">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="individual-password">Password</label>
+                            <input type="password" id="individual-password" name="password" placeholder="Create a password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="individual-confirm-password">Confirm Password</label>
+                            <input type="password" id="individual-confirm-password" placeholder="Confirm your password" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="signup-button">Create Individual Account</button>
+                    <div class="signup-footer">
+                        <p>Already have an account?</p>
+                        <a href="/login">Sign in</a>
+                    </div>
+                </form>
+
+                <form id="company-form" class="signup-form hidden" aria-label="Company registration form">
+                    <input type="hidden" name="type" value="company">
+                    <input type="hidden" name="role" value="recruiter">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="company-name">Company Name</label>
+                            <input type="text" id="company-name" name="company_name" placeholder="Enter company name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="company-registration">Registration Number</label>
+                            <input type="text" id="company-registration" name="registration" placeholder="Enter company registration number" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="company-email">Business Email</label>
+                            <input type="email" id="company-email" name="email" placeholder="Enter business email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="company-phone">Phone Number</label>
+                            <input type="tel" id="company-phone" name="phone" placeholder="Enter phone number" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="company-password">Password</label>
+                            <input type="password" id="company-password" name="password" placeholder="Create a password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="company-confirm-password">Confirm Password</label>
+                            <input type="password" id="company-confirm-password" placeholder="Confirm your password" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="signup-button">Create Company Account</button>
+                    <div class="signup-footer">
+                        <p>Already have an account?</p>
+                        <a href="/login">Sign in</a>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+    <script src="/js/script.js"></script>
+    <script src="/js/regex.js"></script>
+</body>
+</html>

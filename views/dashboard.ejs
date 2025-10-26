@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Dashboard - OnlyJobs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <a href="/" class="logo-title" aria-label="OnlyJobs Home">
+                        <div class="logo-box" style="background-image: url('/J.png');" aria-hidden="true"></div>
+                        <h1 class="logo-text"><span class="only-text">Only</span><span class="jobs-text">Jobs</span></h1>
+                    </a>
+                </div>
+                <nav class="nav" aria-label="Navigation principale">
+                    <div class="nav-links">
+                        <a href="/" class="nav-link">Jobs</a>
+                        <a href="/dashboard" class="nav-link active">Dashboard</a>
+                    </div>
+                </nav>
+                <div class="header-actions">
+                    </div>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <% if (account) { %>
+                <section class="dashboard-section">
+                    <div class="section-header">
+                        <h2>Bienvenue, <%= account.First_name || account.Name %> !</h2>
+                    </div>
+
+                    <div class="table-container">
+                        <h3>Vos informations</h3>
+                        <form action="/account/update" method="POST">
+                            <% if (accountType === 'user') { %>
+                                <div class="form-group">
+                                    <label>Prénom</label>
+                                    <input type="text" name="first_name" value="<%= account.First_name %>">
+                                </div>
+                                <div class="form-group">
+                                    <label>Nom</label>
+                                    <input type="text" name="last_name" value="<%= account.Last_name %>">
+                                </div>
+                            <% } else { %>
+                                <div class="form-group">
+                                    <label>Nom de l'entreprise</label>
+                                    <input type="text" name="company_name" value="<%= account.Name %>">
+                                </div>
+                            <% } %>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" name="email" value="<%= account.Email %>">
+                            </div>
+                            <button type="submit" class="button primary">Mettre à jour</button>
+                        </form>
+                    </div>
+
+                    <div class="table-container" style="margin-top: 2rem; border-top: 2px solid var(--danger-color);">
+                        <h3>Suppression de compte</h3>
+                        <form action="/account/delete" method="POST" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est irréversible.');">
+                            <p>La suppression de votre compte est définitive. Toutes vos données seront perdues.</p>
+                            <button type="submit" class="button danger" style="background-color: var(--danger-color);">Supprimer mon compte</button>
+                        </form>
+                    </div>
+                </section>
+            <% } else { %>
+                <section class="dashboard-section">
+                    <p>Erreur : Impossible de charger les informations du compte.</p>
+                </section>
+            <% } %>
+        </main>
+    </div>
+</body>
+</html>

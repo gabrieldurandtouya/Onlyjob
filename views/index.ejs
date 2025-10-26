@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find your next job opportunity on OnlyJobs">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/filters.css">
+    <link rel="stylesheet" href="/css/job-cards.css">
+    <link rel="stylesheet" href="/css/form-elements.css">
+    <link rel="stylesheet" href="/css/theme-switch.css">
+    <link rel="stylesheet" href="/css/modal.css">
+    <title>OnlyJobs</title>
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <a href="/" class="logo-title" aria-label="OnlyJobs Home">
+                        <div class="logo-box" style="background-image: url('J.png');" aria-hidden="true"></div>
+                        <h1 class="logo-text">
+                            <span class="only-text">Only</span><span class="jobs-text">Jobs</span>
+                        </h1>
+                    </a>
+                </div>
+
+                <nav class="nav" id="nav" aria-label="Main navigation">
+                    <div class="nav-links" role="menubar">
+                        <a href="/index" class="nav-link active" role="menuitem" aria-current="page">Jobs</a>
+                        <a href="/dashboard" class="nav-link" role="menuitem">Dashboard</a>
+                    </div>
+                </nav>
+
+                <div class="auth">
+                    <button class="login-btn" onclick="window.location.href='/login'">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M13.8 12H3" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span>Login</span>
+                    </button>
+                    <div class="theme-switch-wrapper">
+                        <label class="switch">
+                            <input type="checkbox" id="theme-switch">
+                            <span class="slider">
+                                <svg class="sun-icon" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="5" />
+                                    <line x1="12" y1="1" x2="12" y2="3" />
+                                    <line x1="12" y1="21" x2="12" y2="23" />
+                                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                                    <line x1="1" y1="12" x2="3" y2="12" />
+                                    <line x1="21" y1="12" x2="23" y2="12" />
+                                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                                </svg>
+                                <svg class="moon-icon" viewBox="0 0 24 24">
+                                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                                </svg>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <button class="menu" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav">
+                <span class="menu-line"></span>
+                <span class="menu-line"></span>
+                <span class="menu-line"></span>
+            </button>
+        </header>
+
+        <main class="main">
+            <section class="content">
+                <aside class="filters" aria-label="Job filters">
+                    <div class="filter-content" id="filter-content">
+                        <div class="filter-group">
+                            <h3 class="filter-title">Job Type</h3>
+                            <div class="job-type">
+                                <label>
+                                    <input type="checkbox" class="filter-checkbox">
+                                    Full-time
+                                </label>
+                                <label>
+                                    <input type="checkbox" class="filter-checkbox">
+                                    Part-time
+                                </label>
+                                <label>
+                                    <input type="checkbox" class="filter-checkbox">
+                                    Apprenticeship
+                                </label>
+                                <label>
+                                    <input type="checkbox" class="filter-checkbox">
+                                    Internship
+                                </label>
+                                <label>
+                                    <input type="checkbox" class="filter-checkbox">
+                                    Freelance
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <h3 class="filter-title">Location</h3>
+                            <div class="location">
+                                <input type="text" class="location-input" placeholder="Enter a city...">
+                                <label>
+                                    <input type="checkbox" class="filter-checkbox">
+                                    Remote possible
+                                </label>
+                                <label>
+                                    <input type="checkbox" class="filter-checkbox">
+                                    Fully remote
+                                </label>
+                                <label>
+                                    <input type="checkbox" class="filter-checkbox">
+                                    International
+                                </label>
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <h3 class="filter-title">Annual Salary</h3>
+                            <div class="salary-range">
+                                <label>
+                                    <input type="checkbox" class="filter-checkbox">
+                                    0 - 35k€
+                                </label>
+                                <label>
+                                    <input type="checkbox" class="filter-checkbox">
+                                    35k€ - 50k€
+                                </label>
+                                <label>
+                                    <input type="checkbox" class="filter-checkbox">
+                                    50k€ - 75k€
+                                </label>
+                                <label>
+                                    <input type="checkbox" class="filter-checkbox">
+                                    75k€ - 95k€
+                                </label>
+                                <label>
+                                    <input type="checkbox" class="filter-checkbox">
+                                    95k€+
+                                </label>
+                            </div>
+                        </div>
+
+                        <button class="reset-filters">Reset filters</button>
+                    </div>
+                </aside>
+
+                <div class="jobs-container" id="jobs-container">
+                    <% if (advertisements && advertisements.length> 0) { %>
+                        <% advertisements.forEach(ad=> { %>
+                            <div class="job-card">
+                                <div class="job-card-header">
+                                    <h2 class="job-title">
+                                        <%= ad.Title %>
+                                    </h2>
+                                    <div class="company-info">
+                                        <span class="company-name">
+                                            <%= ad.company_name %>
+                                        </span>
+                                        <span>•</span>
+                                        <span>
+                                            <%= ad.Localisation %>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="tags">
+                                    <span class="tag">
+                                        <%= ad.Contract_type %>
+                                    </span>
+                                </div>
+
+                                <p class="job-description">
+                                    <%= ad.Description %>
+                                </p>
+
+                                <div class="job-card-footer">
+                                    <button class="learn-more-btn">Learn more<span></span></button>
+                                    <span class="posted-date">
+                                        Posted on <%= new Date(ad.Creation_date).toLocaleDateString('en-US') %>
+                                    </span>
+                                </div>
+
+                                <div class="job-details">
+                                    <div class="detailed-description">
+                                        <h3>Detailed Description</h3>
+                                        <p>
+                                            <%= ad.Information %>
+                                        </p>
+                                        <h3>Salary</h3>
+                                        <p>
+                                            <%= ad.Salary %> € per year
+                                        </p>
+                                    </div>
+                                    <button class="apply-now-btn" data-job-title="<%= ad.Title %>"
+                                        data-company="<%= ad.company_name %>">
+                                        Apply Now
+                                    </button>
+                                </div>
+                            </div>
+                            <% }); %>
+                                <% } else { %>
+                                    <p>No job offers available at the moment.</p>
+                                    <% } %>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Application Modal -->
+    <div id="application-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h2 id="modal-job-title"></h2>
+            <form id="application-form">
+                <input type="hidden" id="job-title" name="job-title">
+                <input type="hidden" id="company" name="company">
+                <div class="form-group">
+                    <label for="full-name">Full Name</label>
+                    <input type="text" id="full-name" name="full-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="motivation">Cover Letter</label>
+                    <textarea id="motivation" name="motivation" rows="6" required></textarea>
+                </div>
+                <div class="form-group file-input-group">
+                    <label for="cv">Resume (PDF, DOC, DOCX)</label>
+                    <input type="file" id="cv" name="cv" accept=".pdf,.doc,.docx" required>
+                    <div class="file-name">No file chosen</div>
+                </div>
+                <button type="submit" class="submit-button">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/script.js"></script>
+</body>
+
+</html>
